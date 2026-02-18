@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pizza Byte - Fresh Pizzas Delivered Hot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #d32f2f;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ff9800;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #d32f2f;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #b71c1c;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Pizza Menu */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 32px;
+            color: #d32f2f;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: #d32f2f;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .pizza-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .pizza-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pizza-img {
+            height: 200px;
+            background-color: #eee;
+            background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .pizza-info {
+            padding: 20px;
+        }
+
+        .pizza-name {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .pizza-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .pizza-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #d32f2f;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #388E3C;
+        }
+
+        /* Order Form (Your existing form) */
+        .order-form-container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #d32f2f;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #d32f2f;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+
+        /* Hide sections by default */
+        .page-section {
+            display: none;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .cart-content {
+            background-color: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 10px;
+            padding: 30px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+            color: #d32f2f;
+        }
+        
+        .close-cart {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-pizza-slice"></i>
+                <span>Pizza Byte</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="menu">Menu</a></li>
+                    <li><a href="#" class="nav-link" data-page="order">Order Online</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="container">
+                <h1>Fresh, Hot Pizza Delivered to Your Door</h1>
+                <p>Order your favorite pizza online and get it delivered free, fast, and hot. Customize your pizza with fresh toppings, choose your crust, and enjoy restaurant-quality pizza at home.</p>
+                <a href="#" class="btn nav-link" data-page="order">Order Now</a>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title">Our Specialties</h2>
+            <div class="pizza-grid">
+                <!-- Pizza 1 -->
+                <div class="pizza-card">
+                    <div class="pizza-img" style="background-image: url('https://images.unsplash.com/photo-1595708684082-a173bb3a06c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name">Pepperoni Feast</h3>
+                        <p class="pizza-desc">Loaded with extra pepperoni and mozzarella cheese on our signature tomato sauce.</p>
+                        <div class="pizza-price">$12.99</div>
+                        <button class="add-to-cart" data-name="Pepperoni Feast" data-price="12.99">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Pizza 2 -->
+                <div class="pizza-card">
+                    <div class="pizza-img" style="background-image: url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name">Veggie Supreme</h3>
+                        <p class="pizza-desc">Mushrooms, green peppers, onions, tomatoes, and black olives on a thin crust.</p>
+                        <div class="pizza-price">$11.99</div>
+                        <button class="add-to-cart" data-name="Veggie Supreme" data-price="11.99">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Pizza 3 -->
+                <div class="pizza-card">
+                    <div class="pizza-img" style="background-image: url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name">BBQ Chicken</h3>
+                        <p class="pizza-desc">Grilled chicken, red onions, and cilantro on tangy BBQ sauce with mozzarella.</p>
+                        <div class="pizza-price">$13.99</div>
+                        <button class="add-to-cart" data-name="BBQ Chicken" data-price="13.99">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Page -->
+    <section id="menu" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Our Full Menu</h2>
+            <div class="pizza-grid">
+                <!-- Additional pizzas for menu page -->
+                <div class="pizza-card">
+                    <div class="pizza-img" style="background-image: url('https://images.unsplash.com/photo-1593246049226-ded77bf90326?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')"></div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name">Margherita</h3>
+                        <p class="pizza-desc">Classic tomato sauce, fresh mozzarella, and basil leaves.</p>
+                        <div class="pizza-price">$10.99</div>
+                        <button class="add-to-cart" data-name="Margherita" data-price="10.99">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="pizza-card">
+                    <div class="pizza-img" style="background-image: url('https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')"></div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name">Meat Lovers</h3>
+                        <p class="pizza-desc">Pepperoni, ham, sausage, and bacon with extra cheese.</p>
+                        <div class="pizza-price">$14.99</div>
+                        <button class="add-to-cart" data-name="Meat Lovers" data-price="14.99">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="pizza-card">
+                    <div class="pizza-img" style="background-image: url('https://images.unsplash.com/photo-1595708684082-a173bb3a06c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name">Hawaiian</h3>
+                        <p class="pizza-desc">Ham and pineapple on tomato sauce with mozzarella cheese.</p>
+                        <div class="pizza-price">$12.49</div>
+                        <button class="add-to-cart" data-name="Hawaiian" data-price="12.49">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="pizza-card">
+                    <div class="pizza-img" style="background-image: url('https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80')"></div>
+                    <div class="pizza-info">
+                        <h3 class="pizza-name">Buffalo Chicken</h3>
+                        <p class="pizza-desc">Spicy buffalo chicken, red onions, and ranch drizzle.</p>
+                        <div class="pizza-price">$13.49</div>
+                        <button class="add-to-cart" data-name="Buffalo Chicken" data-price="13.49">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Page (Your existing form) -->
+    <section id="order" class="page-section">
+        <div class="container order-form-container">
+            <!-- Your existing form code here -->
+            <header style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #999; padding-bottom: 10px; margin-bottom: 20px;">
+                <strong style="font-size: 24px; color: #d32f2f;">PIZZA BYTE</strong>
+                <h1 style="flex: 1; text-align: center; font-family: Georgia, serif; letter-spacing: 4px; color: #333;">Online Ordering Form</h1>
+                <strong style="font-size: 24px;">🚴‍♂️</strong>
+            </header>
+
+            <p style="font-size: 14px; margin: 10px 0 15px; text-align: center; color: #666;">Required values are marked by an asterisk (*)</p>
+
+            <form id="orderForm" style="max-width: 1100px; margin: auto;">
+                <div style="display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 20px;">
+                    <!-- CUSTOMER INFO (SMALLER) -->
+                    <fieldset style="border: 1px solid #999; padding: 15px; font-size: 13px;">
+                        <legend style="font-weight: bold; color: #d32f2f;">Customer Information</legend>
+
+                        <label style="display: block; margin-top: 10px;">First Name *</label>
+                        <input type="text" required style="width: 100%; box-sizing: border-box; padding: 5px; font-size: 13px;">
+
+                        <label style="display: block; margin-top: 10px;">Last Name *</label>
+                        <input type="text" required style="width: 100%; box-sizing: border-box; padding: 5px; font-size: 13px;">
+
+                        <label style="display: block; margin-top: 10px;">Delivery Location *</label>
+                        <textarea required style="width: 100%; box-sizing: border-box; resize: vertical; min-height: 70px; padding: 5px; font-size: 13px;"></textarea>
+
+                        <label style="display: block; margin-top: 10px;">Phone *</label>
+                        <input type="tel" placeholder="302-555-7890" required style="width: 100%; box-sizing: border-box; padding: 5px; font-size: 13px;">
+
+                        <label style="display: block; margin-top: 10px;">Delivery Time</label>
+                        <input type="time" style="width: 100%; box-sizing: border-box; padding: 5px; font-size: 13px;">
+                    </fieldset>
+
+                    <!-- PIZZA CUSTOMIZATION (LARGER) -->
+                    <fieldset style="border: 1px solid #999; padding: 15px;">
+                        <legend style="font-weight: bold; color: #d32f2f;">Customize Your Pizza</legend>
+
+                        <label style="display: block; margin-top: 10px;">Select your Pizza size</label>
+                        <div style="display: flex; gap: 30px; margin: 10px 0;">
+                            <label style="display: flex; flex-direction: column; align-items: center; font-weight: bold;">
+                                <div style="width: 42px; height: 42px; background: #d32f2f; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">10</div>
+                                <input type="radio" name="size" required>
+                            </label>
+                            <label style="display: flex; flex-direction: column; align-items: center; font-weight: bold;">
+                                <div style="width: 42px; height: 42px; background: #d32f2f; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">12</div>
+                                <input type="radio" name="size">
+                            </label>
+                            <label style="display: flex; flex-direction: column; align-items: center; font-weight: bold;">
+                                <div style="width: 42px; height: 42px; background: #d32f2f; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;">14</div>
+                                <input type="radio" name="size">
+                            </label>
+                        </div>
+
+                        <label style="display: block; margin-top: 10px;">Choose your Crust</label>
+                        <select style="width: 100%; box-sizing: border-box; padding: 5px; font-size: 13px;">
+                            <option>Thick</option>
+                            <option>Thin</option>
+                            <option>Stuffed</option>
+                        </select>
+
+                        <label style="display: block; margin-top: 10px;">Quantity</label>
+                        <input type="number" value="1" min="1" max="10" style="width: 100%; box-sizing: border-box; padding: 5px; font-size: 13px;">
+
+                        <label style="display: block; margin-top: 10px;">Special Instructions</label>
+                        <textarea style="width: 100%; box-sizing: border-box; resize: vertical; min-height: 70px; padding: 5px; font-size: 13px;"></textarea>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                            <fieldset>
+                                <legend>Meat Toppings</legend>
+                                <label style="display: flex; justify-content: space-between; font-size: 14px;">Pepperoni <input type="checkbox"></label>
+                                <label style="display: flex; justify-content: space-between; font-size: 14px;">Ham <input type="checkbox"></label>
+                                <label style="display: flex; justify-content: space-between; font-size: 14px;">Pork <input type="checkbox"></label>
+                                <label style="display: flex; justify-content: space-between; font-size: 14px;">Sausage <input type="checkbox"></label>
+                                <label style="display: flex; justify-content: space-between; font-size: 14px;">Chicken <input type="checkbox"></label>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Vegetable Toppings</legend>
+                                <label style="display: flex; justify-content: space-between; font-size: 14px;">Mushrooms <input type="checkbox"></label>
+                                <label style="display: flex; justify-content: space-between; font-size: 14px;">Green Peppers <input type="checkbox"></label>
+                                <label style="display: flex; justify-content: space-between; font-size: 14px;">Onions <input type="checkbox"></label>
+                                <label style="display: flex; justify-content: space-between; font-size: 14px;">Tomatoes <input type="checkbox"></label>
+                                <label style="display: flex; justify-content: space-between; font-size: 14px;">Jalapenos <input type="checkbox"></label>
+                            </fieldset>
+                        </div>
+
+                        <div style="margin-top: 10px;">
+                            <label style="display: flex; justify-content: space-between; font-size: 14px;">Double Cheese <input type="checkbox"></label>
+                            <label style="display: flex; justify-content: space-between; font-size: 14px;">Double Sauce <input type="checkbox"></label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button type="submit" class="btn" style="padding: 8px 40px; font-size: 16px; cursor: pointer;">Next</button>
+                </div>
+            </form>
+            
+            <div style="margin-top: 30px; padding: 20px; background-color: #f9f9f9; border-radius: 5px; display: none;" id="orderSummary">
+                <h3 style="color: #d32f2f; margin-bottom: 15px;">Order Summary</h3>
+                <div id="summaryContent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page-section">
+        <div class="container" style="padding: 60px 20px;">
+            <h2 class="section-title">About Pizza Byte</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 40px;">
+                <div>
+                    <h3 style="color: #d32f2f; margin-bottom: 20px; font-size: 28px;">Our Story</h3>
+                    <p style="margin-bottom: 20px; font-size: 16px;">Founded in 2010, Pizza Byte started as a small family-run pizza shop with a simple mission: to deliver the freshest, most delicious pizza right to your doorstep. Our name reflects our commitment to combining traditional pizza-making techniques with modern convenience.</p>
+                    <p style="margin-bottom: 20px; font-size: 16px;">We use only the finest ingredients, from our house-made dough to our secret recipe tomato sauce, and fresh mozzarella cheese delivered daily from local dairy farms.</p>
+                    <p style="font-size: 16px;">Today, we're proud to serve thousands of happy customers across the city, delivering free, fast, and hot pizzas with a smile.</p>
+                </div>
+                <div>
+                    <div style="height: 400px; background-color: #eee; background-image: url('https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; border-radius: 10px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page-section">
+        <div class="container" style="padding: 60px 20px;">
+            <h2 class="section-title">Contact Us</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px;">
+                <div>
+                    <h3 style="color: #d32f2f; margin-bottom: 20px;">Get in Touch</h3>
+                    <p style="margin-bottom: 30px; font-size: 16px;">Have questions about our menu, want to place a large order, or need help with your online order? We're here to help!</p>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <h4 style="color: #333; margin-bottom: 10px;"><i class="fas fa-map-marker-alt" style="color: #d32f2f; margin-right: 10px;"></i> Our Location</h4>
+                        <p>123 Market Street, Milltown, DE 19900</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <h4 style="color: #333; margin-bottom: 10px;"><i class="fas fa-phone" style="color: #d32f2f; margin-right: 10px;"></i> Phone Number</h4>
+                        <p>(302) 555-7599</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <h4 style="color: #333; margin-bottom: 10px;"><i class="fas fa-clock" style="color: #d32f2f; margin-right: 10px;"></i> Opening Hours</h4>
+                        <p>Monday - Thursday: 11:00 AM - 11:00 PM</p>
+                        <p>Friday - Saturday: 11:00 AM - 1:00 AM</p>
+                        <p>Sunday: 12:00 PM - 10:00 PM</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="color: #d32f2f; margin-bottom: 20px;">Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px;">Your Name *</label>
+                            <input type="text" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px;">Email Address *</label>
+                            <input type="email" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px;">Message *</label>
+                            <textarea required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; height: 150px;"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Pizza Byte</h3>
+                <p>Fresh, hot pizza delivered free, fast, and hot to your door since 2010. Order online for the best pizza experience.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="menu">Menu</a></li>
+                    <li><a href="#" class="nav-link" data-page="order">Order Online</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 123 Market Street, Milltown, DE 19900</li>
+                    <li><i class="fas fa-phone" style="margin-right: 10px;"></i> (302) 555-7599</li>
+                    <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@pizzabyte.com</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div style="display: flex; gap: 15px; margin-top: 15px;">
+                    <a href="#" style="color: white; font-size: 24px;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color: white; font-size: 24px;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="color: white; font-size: 24px;"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Pizza Byte. All rights reserved. | Designed by IT Students</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <h2 style="color: #d32f2f; margin-bottom: 20px;">Your Cart</h2>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be added here -->
+            </div>
+            <div class="cart-total" id="cartTotal">Total: $0.00</div>
+            <div style="display: flex; gap: 10px; margin-top: 30px;">
+                <button class="btn" onclick="closeCart()" style="flex: 1; background-color: #666;">Continue Shopping</button>
+                <button class="btn" onclick="checkout()" style="flex: 1;">Checkout</button>
+            </div>
+        </div>
+        <div class="close-cart" onclick="closeCart()">&times;</div>
+    </div>
+
+    <script>
+        // Shopping cart functionality
+        let cart = [];
+        const cartCount = document.querySelector('.cart-count');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        
+        // Navigation between pages
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.getAttribute('data-page');
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show selected page
+                document.querySelectorAll('.page-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(page).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+                
+                // Check if item already in cart
+                const existingItem = cart.find(item => item.name === name);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({ name, price, quantity: 1 });
+                }
+                
+                updateCart();
+                showNotification(`Added ${name} to cart`);
+            });
+        });
+        
+        // Update cart display
+        function updateCart() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            let cartHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                cartHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong>
+                            <div>$${item.price.toFixed(2)} x ${item.quantity}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span>$${itemTotal.toFixed(2)}</span>
+                            <button onclick="removeItem(${index})" style="background: none; border: none; color: red; cursor: pointer;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (cart.length === 0) {
+                cartHTML = '<p style="text-align: center; color: #666;">Your cart is empty</p>';
+            }
+            
+            cartItems.innerHTML = cartHTML;
+            cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+        }
+        
+        // Remove item from cart
+        window.removeItem = function(index) {
+            cart.splice(index, 1);
+            updateCart();
+        };
+        
+        // Show cart modal
+        cartIcon.addEventListener('click', function() {
+            cartModal.style.display = 'flex';
+        });
+        
+        window.closeCart = function() {
+            cartModal.style.display = 'none';
+        };
+        
+        // Checkout function
+        window.checkout = function() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            alert('Thank you for your order! A representative will call you shortly to confirm.');
+            cart = [];
+            updateCart();
+            closeCart();
+            
+            // Navigate to order page
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelector('[data-page="order"]').classList.add('active');
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('order').classList.add('active');
+        };
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background-color: #4CAF50;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 5px;
+                animation: slideIn 0.3s ease;
+                z-index: 1002;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Order form submission
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const firstName = this.querySelector('input[placeholder="First Name *"]').value;
+            const lastName = this.querySelector('input[placeholder="Last Name *"]').value;
+            const location = this.querySelector('textarea').value;
+            const phone = this.querySelector('input[placeholder="302-555-7890"]').value;
+            
+            // Get pizza size
+            const size = this.querySelector('input[name="size"]:checked');
+            const sizeValue = size ? size.parentElement.querySelector('div').textContent : 'Not selected';
+            
+            // Get toppings
+            const meatToppings = [];
+            const vegToppings = [];
+            
+            this.querySelectorAll('fieldset fieldset').forEach(fieldset => {
+                const legend = fieldset.querySelector('legend').textContent;
+                const checkboxes = fieldset.querySelectorAll('input[type="checkbox"]');
+                
+                checkboxes.forEach((cb, index) => {
+                    if (cb.checked) {
+                        const label = fieldset.querySelectorAll('label')[index];
+                        const toppingName = label.textContent.replace('✓', '').trim();
+                        
+                        if (legend === 'Meat Toppings') {
+                            meatToppings.push(toppingName);
+                        } else if (legend === 'Vegetable Toppings') {
+                            vegToppings.push(toppingName);
+                        }
+                    }
+                });
+            });
+            
+            // Get extra toppings (Double Cheese and Double Sauce)
+            const extras = [];
+            this.querySelectorAll('.extras label').forEach(label => {
+                const checkbox = label.querySelector('input[type="checkbox"]');
+                if (checkbox.checked) {
+                    extras.push(label.textContent.replace('✓', '').trim());
+                }
+            });
+            
+            // Generate summary
+            let summaryHTML = `
+                <p><strong>Customer:</strong> ${firstName} ${lastName}</p>
+                <p><strong>Delivery Address:</strong> ${location}</p>
+                <p><strong>Phone:</strong> ${phone}</p>
+                <p><strong>Pizza Size:</strong> ${sizeValue} inch</p>
+            `;
+            
+            if (meatToppings.length > 0) {
+                summaryHTML += `<p><strong>Meat Toppings:</strong> ${meatToppings.join(', ')}</p>`;
+            }
+            
+            if (vegToppings.length > 0) {
+                summaryHTML += `<p><strong>Vegetable Toppings:</strong> ${vegToppings.join(', ')}</p>`;
+            }
+            
+            if (extras.length > 0) {
+                summaryHTML += `<p><strong>Extras:</strong> ${extras.join(', ')}</p>`;
+            }
+            
+            document.getElementById('summaryContent').innerHTML = summaryHTML;
+            document.getElementById('orderSummary').style.display = 'block';
+            
+            // Show success message
+            showNotification('Order submitted successfully!');
+            
+            // Add to cart
+            cart.push({
+                name: `Custom Pizza (${sizeValue}")`,
+                price: 12.99,
+                quantity: 1
+            });
+            updateCart();
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Message sent! We will get back to you soon.');
+            this.reset();
+        });
+        
+        // Close cart modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === cartModal) {
+                closeCart();
+            }
+        });
+    </script>
+</body>
+</html>
